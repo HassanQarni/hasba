@@ -8,7 +8,14 @@ function createWindow() {
     minWidth: 360,
     minHeight: 600,
     autoHideMenuBar: true,
-    title: "حِسبة V 1.1",
+    backgroundColor: "#000000",
+    titleBarStyle: "hidden",
+    titleBarOverlay: {
+      color: "#000000",
+      symbolColor: "#ffffff",
+      height: 36,
+    },
+    title: "حِسبة V 1.2",
     icon: path.join(__dirname, "icon.png"),
     webPreferences: {
       contextIsolation: true,
@@ -19,6 +26,13 @@ function createWindow() {
 
   win.loadFile(path.join(__dirname, "app", "index.html"));
 
+  // Leave room for the dark title-bar overlay so it never covers the toolbar.
+  win.webContents.on("did-finish-load", () => {
+    win.webContents.insertCSS("body{padding-top:36px !important}");
+  });
+
+  // The app is fully local: block navigation away from the bundled page
+  // and open any external link in the user's default browser instead.
   win.webContents.on("will-navigate", (event, url) => {
     if (!url.startsWith("file://")) {
       event.preventDefault();
