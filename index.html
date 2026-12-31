@@ -858,17 +858,21 @@ const DEFAULT_SETTINGS = {
 const EXTRA = {
   ar: {
     data: "البيانات", dataNote: "مدفوعاتك وإعداداتك محفوظة على هذا الجهاز فقط، ولا تُرسل إلى أي خادم.",
-    exportData: "تصدير نسخة احتياطية", importData: "استيراد نسخة", eraseData: "حذف كل البيانات",
+    exportData: "تصدير نسخة احتياطية", exportCsv: "تصدير CSV", importData: "استيراد نسخة", eraseData: "حذف كل البيانات",
     confirmErase: "متأكد؟ اضغط لحذف كل شيء", imported: "تم استيراد بياناتك", erased: "تم حذف كل البيانات من هذا الجهاز",
     importFailed: "ملف النسخة الاحتياطية غير صالح", storageFailed: "ما قدرنا نحفظ على هذا الجهاز — قد تكون المساحة ممتلئة",
-    menu: "القائمة"
+    menu: "القائمة",
+    csvHeaders: ["الاسم", "السعر (SAR)", "يوم التجديد", "الدفعات المتبقية", "شهر البداية", "سنة البداية"],
+    csvUnlimited: "غير محدود"
   },
   en: {
     data: "Data", dataNote: "Your payments and settings are stored only on this device and are never sent to a server.",
-    exportData: "Export backup", importData: "Import backup", eraseData: "Erase all data",
+    exportData: "Export backup", exportCsv: "Export CSV", importData: "Import backup", eraseData: "Erase all data",
     confirmErase: "Sure? Tap to erase everything", imported: "Your data was imported", erased: "All data was erased from this device",
     importFailed: "That backup file is not valid", storageFailed: "Couldn't save on this device — storage may be full",
-    menu: "Menu"
+    menu: "Menu",
+    csvHeaders: ["Name", "Price (SAR)", "Renewal day", "Remaining payments", "Start month", "Start year"],
+    csvUnlimited: "Unlimited"
   }
 };
 
@@ -2799,6 +2803,38 @@ function openSettingsSheet() {
       link.remove();
       window.setTimeout(() => URL.revokeObjectURL(url), 1000);
     });
+    const exportCsvBtn = button("secondary-btn press", x().exportCsv, () => {
+      const extra = x();
+      const csvCell = (value, guardFormula) => {
+        let str = value === null || value === undefined ? "" : String(value);
+        if (guardFormula && /^[=+\-@]/.test(str)) str = "'" + str;
+        if (/[",\r\n]/.test(str)) str = '"' + str.replace(/"/g, '""') + '"';
+        return str;
+      };
+      const sorted = [...state.subs].sort((a, b) =>
+        a.renewalDay - b.renewalDay || String(a.name).localeCompare(String(b.name), lang())
+      );
+      const rows = [extra.csvHeaders.map((h) => csvCell(h, false)).join(",")];
+      for (const sub of sorted) {
+        rows.push([
+          csvCell(sub.name, true),
+          csvCell((sub.priceMinor / 100).toFixed(2), false),
+          csvCell(sub.renewalDay, false),
+          csvCell(sub.remainingPayments === null ? extra.csvUnlimited : sub.remainingPayments, false),
+          csvCell(sub.startMonth, false),
+          csvCell(sub.startYear, false)
+        ].join(","));
+      }
+      const blob = new Blob(["\uFEFF" + rows.join("\r\n")], { type: "text/csv;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const link = el("a");
+      link.href = url;
+      link.download = "hasba-payments.csv";
+      document.body.append(link);
+      link.click();
+      link.remove();
+      window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+    });
     const importInput = el("input");
     importInput.type = "file";
     importInput.accept = "application/json,.json";
@@ -2839,7 +2875,7 @@ function openSettingsSheet() {
       closeSheet();
       showNotice(x().erased, true);
     });
-    append(dataRow, exportBtn, importBtn, eraseBtn, importInput);
+    append(dataRow, exportBtn, exportCsvBtn, importBtn, eraseBtn, importInput);
     dataSection.append(dataRow);
     content.append(dataSection);
 
