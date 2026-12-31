@@ -39,10 +39,12 @@ jobs:
         with:
           name: Hasba-Setup
           path: windows/dist/Hasba-Setup-*.exe
-      - name: Attach installer to the v1.0 release
+      - name: Attach installer to the v1.1 release
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           $exe = Get-ChildItem windows/dist/Hasba-Setup-*.exe | Select-Object -First 1
-          gh release upload v1.0 $exe.FullName --clobber
+          gh release view v1.1 2>$null
+          if ($LASTEXITCODE -ne 0) { gh release create v1.1 --title "حِسبة V 1.1" --notes "تقويم مدفوعات شهري يعمل بالكامل في متصفحك. بياناتك محفوظة على جهازك فقط ولا تُرسل إلى أي خادم. الموقع: https://hasbaapp.github.io/hasba/" }
+          gh release upload v1.1 $exe.FullName --clobber
