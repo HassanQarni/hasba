@@ -25,9 +25,6 @@ jobs:
         run: |
           New-Item -ItemType Directory -Force windows/app | Out-Null
           Copy-Item index.html windows/app/index.html
-          Invoke-WebRequest -Uri "https://github.com/hasbaapp.png?size=512" -OutFile windows/icon.png
-          python -m pip install --quiet pillow
-          python -c "from PIL import Image; im=Image.open('windows/icon.png').convert('RGBA'); im.save('windows/icon.ico', sizes=[(16,16),(24,24),(32,32),(48,48),(64,64),(128,128),(256,256)])"
       - name: Install dependencies
         working-directory: windows
         run: npm install --no-audit --no-fund
@@ -39,12 +36,12 @@ jobs:
         with:
           name: Hasba-Setup
           path: windows/dist/Hasba-Setup-*.exe
-      - name: Attach installer to the v1.1 release
+      - name: Attach installer to the v1.2 release
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           $exe = Get-ChildItem windows/dist/Hasba-Setup-*.exe | Select-Object -First 1
-          gh release view v1.1 2>$null
-          if ($LASTEXITCODE -ne 0) { gh release create v1.1 --title "حِسبة V 1.1" --notes "تقويم مدفوعات شهري يعمل بالكامل في متصفحك. بياناتك محفوظة على جهازك فقط ولا تُرسل إلى أي خادم. الموقع: https://hasbaapp.github.io/hasba/" }
-          gh release upload v1.1 $exe.FullName --clobber
+          gh release view v1.2 2>$null
+          if ($LASTEXITCODE -ne 0) { gh release create v1.2 --title "حِسبة V 1.2" --notes "تقويم مدفوعات شهري يعمل بالكامل في متصفحك. بياناتك محفوظة على جهازك فقط ولا تُرسل إلى أي خادم. الموقع: https://hasbaapp.github.io/hasba/" }
+          gh release upload v1.2 $exe.FullName --clobber
