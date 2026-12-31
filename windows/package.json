@@ -1,1 +1,37 @@
-{"name":"hasba","version":"1.1.0","description":"Hasba V 1.0 - monthly payments calendar, your data stays on your device","main":"main.js","author":"hasbaapp","license":"MIT","scripts":{"start":"electron .","dist:win":"electron-builder --win nsis --x64"},"devDependencies":{"electron":"^33.2.1","electron-builder":"^25.1.8"},"build":{"appId":"io.github.hasbaapp.hasba","productName":"Hasba","files":["main.js","icon.png","app/index.html","package.json"],"win":{"target":"nsis","icon":"icon.ico","artifactName":"Hasba-Setup-${version}.exe"},"nsis":{"oneClick":false,"perMachine":false,"allowToChangeInstallationDirectory":true,"createDesktopShortcut":true,"createStartMenuShortcut":true,"shortcutName":"Hasba"}}}
+{
+  "name": "hasba",
+  "version": "1.2.0",
+  "description": "حِسبة V 1.2 — تقويم مدفوعات شهري، بياناتك على جهازك فقط",
+  "author": "hasbaapp",
+  "license": "MIT",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist:win": "electron-builder --win nsis --x64"
+  },
+  "devDependencies": {
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "io.github.hasbaapp.hasba",
+    "productName": "Hasba",
+    "files": ["main.js", "icon.png", "app/index.html", "package.json"],
+    "win": {
+      "target": "nsis",
+      "icon": "icon.ico",
+      "artifactName": "Hasba-Setup-${version}.exe"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "حِسبة",
+      "installerIcon": "icon.ico",
+      "uninstallerIcon": "icon.ico",
+      "installerHeaderIcon": "icon.ico"
+    }
+  }
+}
