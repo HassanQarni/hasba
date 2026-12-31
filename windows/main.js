@@ -8,7 +8,7 @@ function createWindow() {
     minWidth: 360,
     minHeight: 600,
     autoHideMenuBar: true,
-    title: "حِسبة V 1.0",
+    title: "حِسبة V 1.1",
     icon: path.join(__dirname, "icon.png"),
     webPreferences: {
       contextIsolation: true,
