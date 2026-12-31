@@ -1,0 +1,48 @@
+name: Build Windows app
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "index.html"
+      - "windows/**"
+      - ".github/workflows/build-windows.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Prepare app files and icon
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force windows/app | Out-Null
+          Copy-Item index.html windows/app/index.html
+          Invoke-WebRequest -Uri "https://github.com/hasbaapp.png?size=512" -OutFile windows/icon.png
+          python -m pip install --quiet pillow
+          python -c "from PIL import Image; im=Image.open('windows/icon.png').convert('RGBA'); im.save('windows/icon.ico', sizes=[(16,16),(24,24),(32,32),(48,48),(64,64),(128,128),(256,256)])"
+      - name: Install dependencies
+        working-directory: windows
+        run: npm install --no-audit --no-fund
+      - name: Build installer
+        working-directory: windows
+        run: npx electron-builder --win nsis --x64
+      - name: Upload installer as artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Hasba-Setup
+          path: windows/dist/Hasba-Setup-*.exe
+      - name: Attach installer to the v1.0 release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $exe = Get-ChildItem windows/dist/Hasba-Setup-*.exe | Select-Object -First 1
+          gh release upload v1.0 $exe.FullName --clobber
