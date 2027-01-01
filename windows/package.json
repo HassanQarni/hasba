@@ -1,7 +1,7 @@
 {
   "name": "hasba",
-  "version": "1.2.0",
-  "description": "حِسبة V 1.2 — تقويم مدفوعات شهري، بياناتك على جهازك فقط",
+  "version": "1.3.2",
+  "description": "حِسبة V 1.3.2 — تقويم مدفوعات شهري، بياناتك على جهازك فقط",
   "author": "hasbaapp",
   "license": "MIT",
   "main": "main.js",
