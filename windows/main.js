@@ -15,7 +15,7 @@ function createWindow() {
       symbolColor: "#ffffff",
       height: 36,
     },
-    title: "حِسبة V 1.3.2",
+    title: "حِسبة V 1.3.3",
     icon: path.join(__dirname, "icon.png"),
     webPreferences: {
       contextIsolation: true,

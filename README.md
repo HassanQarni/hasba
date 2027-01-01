@@ -1,4 +1,4 @@
-# حِسبة V 1.3.2
+# حِسبة V 1.3.3
 
 Open `index.html` directly for the single-file Arabic/English payment calendar. Motion, NumberFlow and the catalog are embedded. The Windows build also uses this file. Website installation and offline navigation use the extra static assets below.
 
@@ -35,8 +35,8 @@ Cloudflare offers [unmetered static requests](https://developers.cloudflare.com/
 
 ## Installation and offline use
 
-Open the HTTPS root online, wait for the page to load, then reload once online. Use Install app in supported browsers or Share → Add to Home Screen in Safari. Test by reopening the root offline. The worker uses navigation preload to cache only the static HTML response, with no application fetch requests. Offline navigation requires browser support for navigation preload and available cache space. Clearing site data removes both the cache and local records. A new deployment is picked up on the next successful online navigation.
+Open the HTTPS root online, wait for the page to load, then reload once online. Use Install app in supported browsers or Share → Add to Home Screen in Safari. Test by reopening the root offline. The worker uses navigation preload to cache only the static HTML response, with no application fetch requests. Offline navigation requires browser support for navigation preload and available cache space. Clearing site data removes both the cache and local records. The worker validates the HTML before serving it, removes obsolete Hasba caches for this scope on activation and bypasses URLs containing a query. If a previous installation shows a blank page, open the site with `?v=1.3.3` once online. Embedded iOS browsers may not support offline mode. Use Safari for installation. Do not clear website data to repair the cache.
 
 ## Windows
 
-Copy `index.html` to `windows/app/index.html` before a local Electron build. From `windows/`, run `npm install` and `npm run dist:win` when a build is required. These build steps need dependency downloads. The existing Windows workflow targets release tag `v1.3.2`. Static deployment is independent of that workflow.
+Copy `index.html` to `windows/app/index.html` before a local Electron build. From `windows/`, run `npm install` and `npm run dist:win` when a build is required. These build steps need dependency downloads. The existing Windows workflow targets release tag `v1.3.3`. Static deployment is independent of that workflow.
